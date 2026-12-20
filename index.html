@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang=«en»>
+<head>
+<meta charset=«UTF-8»>
+<meta name=«viewport» content=«width=device-width, initial-scale=1.0»>
+<title>Russian Soviet Composers and Ballet</title>
+<style>
+  @import url(‘https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap’);
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: ‘Lato’, sans-serif;
+    background: #1a1a2e;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #f5f0e6;
+  }
+
+  .progress {
+    height: 5px;
+    background: #d4af37;
+    width: 0%;
+    transition: width 0.4s ease;
+    flex-shrink: 0;
+  }
+
+  .slides {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 50px 80px;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: none;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  /* Центрирование по вертикали, но без обрезки сверху */
+  .slide > :first-child { margin-top: auto; }
+  .slide > :last-child  { margin-bottom: auto; }
+
+  .slide:nth-child(odd)  { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+  .slide:nth-child(even) { background: linear-gradient(135deg, #3d0c11 0%, #1a1a2e 100%); }
+
+  h1, h2 {
+    font-family: ‘Playfair Display’, serif;
+    color: #d4af37;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+
+  h1 { font-size: 3.2rem; }
+  h2 {
+    font-size: 2.4rem;
+    border-bottom: 2px solid #8b0000;
+    padding-bottom: 12px;
+    display: inline-block;
+    align-self: flex-start;
+  }
+
+  p, li {
+    font-size: 1.4rem;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  ul { list-style: none; }
+  ul li::before {
+    content: «♪»;
+    color: #d4af37;
+    margin-right: 12px;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.25);
+  }
+
+  .card h3 {
+    font-family: ‘Playfair Display’, serif;
+    color: #d4af37;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+
+  .card p { font-size: 1.1rem; margin: 0; }
+
+  .title-slide h1 { font-size: 4rem; text-align: center; }
+  .title-slide p {
+    text-align: center;
+    font-size: 1.8rem;
+    color: #d4af37;
+    font-style: italic;
+  }
+
+  .quote {
+    border-left: 4px solid #d4af37;
+    padding-left: 24px;
+    font-style: italic;
+    font-size: 1.6rem;
+    margin-top: 30px;
+    color: #e8dcc0;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+  }
+
+  .controls button {
+    background: transparent;
+    border: 2px solid #d4af37;
+    color: #d4af37;
+    padding: 10px 26px;
+    font-size: 1rem;
+    font-family: ‘Lato’, sans-serif;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .controls button:hover:not(:disabled) {
+    background: #d4af37;
+    color: #1a1a2e;
+  }
+
+  .controls button:disabled { opacity: 0.3; cursor: default; }
+
+  #counter { color: #f5f0e6; font-size: 1.1rem; min-width: 70px; text-align: center; }
+
+  @media (max-width: 700px) {
+    .slide { padding: 30px 25px; }
+    h1 { font-size: 2.4rem; }
+    h2 { font-size: 1.8rem; }
+    p, li { font-size: 1.1rem; }
+    .title-slide h1 { font-size: 2.6rem; }
+    .title-slide p { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class=«progress» id=«progress»></div>
+
+<div class=«slides»>
+
+  <!— Slide 1: Title —>
+  <section class=«slide title-slide active»>
+    <h1>Russian Soviet Composers</h1>
+    <p>and the Art of Ballet</p>
+    <p style=«font-size:1.2rem; margin-top:40px; color:#f5f0e6; font-style:normal;»>
+      Music Project · Grade 7 · Prepared by: Roman Kamenev
+    </p>
+  </section>
+
+  <!— Slide 2: Agenda —>
+  <section class=«slide»>
+    <h2>Agenda</h2>
+    <ul>
+      <li>Who were the great Russian composers?</li>
+      <li>What makes Russian music special?</li>
+      <li>Ballet as an art form</li>
+      <li>Famous ballets by Russian composers</li>
+      <li>Conclusion</li>
+    </ul>
+  </section>
+
+  <!— Slide 3: Composers —>
+  <section class=«slide»>
+    <h2>Famous Russian Composers</h2>
+    <div class=«card-grid»>
+      <div class=«card»>
+        <h3>Tchaikovsky</h3>
+        <p>Wrote Swan Lake, The Nutcracker and Sleeping Beauty.</p>
+      </div>
+      <div class=«card»>
+        <h3>Rachmaninov</h3>
+        <p>Famous for his romantic piano concertos and expressive melodies.</p>
+      </div>
+      <div class=«card»>
+        <h3>Scriabin</h3>
+        <p>Known for bold, mystical music and the orchestral work Prometheus.</p>
+      </div>
+      <div class=«card»>
+        <h3>Prokofiev</h3>
+        <p>Composed Romeo and Juliet and Cinderella.</p>
+      </div>
+    </div>
+  </section>
+
+  <!— Slide 4: Ballet as an art form —>
+  <section class=«slide»>
+    <h2>Ballet as an Art Form</h2>
+    <ul>
+      <li>Ballet combines dance, music, theatre and design.</li>
+      <li>It developed in Europe and reached its peak in Russia.</li>
+      <li>Dancers tell stories through movement, without words.</li>
+    </ul>
+    <p class=«quote»>»Music gives ballet its emotion, and dance gives music its body.»</p>
+  </section>
+
+  <!— Slide 5: Famous ballets —>
+  <section class=«slide»>
+    <h2>Famous Russian Ballets</h2>
+    <div class=«card-grid»>
+      <div class=«card»>
+        <h3>Swan Lake</h3>
+        <p>Tchaikovsky, 1877. A story of love and magic.</p>
+      </div>
+      <div class=«card»>
+        <h3>The Nutcracker</h3>
+        <p>Tchaikovsky, 1892. A favourite winter tale.</p>
+      </div>
+      <div class=«card»>
+        <h3>Romeo and Juliet</h3>
+        <p>Prokofiev, 1935. Shakespeare’s story told through music.</p>
+      </div>
+      <div class=«card»>
+        <h3>Cinderella</h3>
+        <p>Prokofiev, 1945. A magical reimagining of the classic tale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!— Slide 6: Conclusion —>
+  <section class=«slide»>
+    <h2>Conclusion</h2>
+    <ul>
+      <li>Russian composers gave the world some of its most beloved music.</li>
+      <li>Their ballets are still performed on stages across the world.</li>
+      <li>Thank you for listening!</li>
+    </ul>
+    <p class=«quote»>Questions?</p>
+  </section>
+
+</div>
+
+<div class=«controls»>
+  <button id=«prev»>← Previous</button>
+  <span id=«counter»></span>
+  <button id=«next»>Next →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll(‘.slide’);
+  const prevBtn = document.getElementById(‘prev’);
+  const nextBtn = document.getElementById(‘next’);
+  const counter = document.getElementById(‘counter’);
+  const progress = document.getElementById(‘progress’);
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach(s => s.classList.remove(‘active’));
+    slides[index].classList.add(‘active’);
+    slides[index].scrollTop = 0;
+    current = index;
+    counter.textContent = ${current + 1} / ${slides.length};
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    progress.style.width = ((current + 1) / slides.length * 100) + ‘%’;
+  }
+
+  prevBtn.addEventListener(‘click’, () => { if (current > 0) showSlide(current - 1); });
+  nextBtn.addEventListener(‘click’, () => { if (current < slides.length - 1) showSlide(current + 1); });
+
+  document.addEventListener(‘keydown’, e => {
+    if (e.key === ‘ArrowRight’) {
+      if (current < slides.length - 1) showSlide(current + 1);
+    }
+    if (e.key === ‘ArrowLeft’) {
+      if (current > 0) showSlide(current - 1);
+    }
+  });
+
+  showSlide(0);
+
+<h2>By froz1nks,GitHab.</h2>
+</script>
+
+</body>
+</html>
